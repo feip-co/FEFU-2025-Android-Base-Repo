@@ -4,13 +4,13 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import co.feip.fefu2025.data.repository.RepositoryCardImpl
+//import co.feip.fefu2025.data.repository.RepositoryImpl
+//import co.feip.fefu2025.domain.usecase.GetRepositoriesUseCase
+import co.feip.fefu2025.domain.usecase.GetRepositoryCardUseCase
+import co.feip.fefu2025.presentation.screen.RepositoryCardScreen
+//import co.feip.fefu2025.presentation.screen.RepositoryListScreen
+import co.feip.fefu2025.presentation.screen.RepositoryListViewModel
 import co.feip.fefu2025.ui.theme.FEFU2025AndroidBaseRepoTheme
 
 class MainActivity : ComponentActivity() {
@@ -19,29 +19,18 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             FEFU2025AndroidBaseRepoTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "FEIP",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                val repository = RepositoryCardImpl()
+                val useCase = GetRepositoryCardUseCase(repository)
+                val viewModel = RepositoryListViewModel(useCase)
+
+                RepositoryCardScreen(viewModel = viewModel)
+
+//               val repository = RepositoryImpl()
+//               val useCase = GetRepositoriesUseCase(repository)
+//                val viewModel = RepositoryListViewModel(useCase)
+
+//                RepositoryListScreen(viewModel = viewModel)
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    FEFU2025AndroidBaseRepoTheme {
-        Greeting("Android")
     }
 }
